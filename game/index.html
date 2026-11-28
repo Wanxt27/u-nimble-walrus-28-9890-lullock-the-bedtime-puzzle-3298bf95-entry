@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lullock — a slow puzzle for quiet nights</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #0b0f22;
+    color: #e8e4d8;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  body {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    min-height: 100vh;
+  }
+  header { text-align: center; margin-bottom: 10px; }
+  header h1 {
+    margin: 0; font-weight: normal; letter-spacing: 0.35em;
+    font-size: 30px; color: #f5c86e;
+  }
+  header p {
+    margin: 4px 0 0; font-size: 14px; font-style: italic;
+    color: #b9bed6; letter-spacing: 0.08em;
+  }
+  #stage { position: relative; }
+  canvas {
+    display: block; width: 960px; height: 600px;
+    border-radius: 18px;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.55);
+    cursor: grab; touch-action: none;
+  }
+  canvas:active { cursor: grabbing; }
+  #bar {
+    display: flex; gap: 12px; align-items: center;
+    margin-top: 12px; min-height: 34px;
+  }
+  #hint {
+    font-size: 15px; font-style: italic; color: #cfd4e8;
+    margin: 0; text-align: center; min-width: 420px;
+  }
+  button {
+    font-family: Georgia, serif; font-size: 14px;
+    background: transparent; color: #e8e4d8;
+    border: 1px solid #6b7396; border-radius: 999px;
+    padding: 6px 16px; cursor: pointer; letter-spacing: 0.06em;
+  }
+  button:hover { border-color: #f5c86e; color: #f5c86e; }
+  #again { display: none; }
+  footer {
+    margin-top: 8px; font-size: 12px; color: #7d84a3;
+    letter-spacing: 0.05em;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>LULLOCK</h1>
+  <p>a slow puzzle for quiet nights</p>
+</header>
+<div id="stage">
+  <canvas id="sky" width="960" height="600"></canvas>
+</div>
+<div id="bar">
+  <p id="hint">turn the moon, slowly — let the stars find their places</p>
+  <button id="sound" type="button">sound: on</button>
+  <button id="again" type="button">begin again</button>
+</div>
+<footer>drag the dial, or use the arrow keys &middot; no score, no timer, nothing to lose</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
